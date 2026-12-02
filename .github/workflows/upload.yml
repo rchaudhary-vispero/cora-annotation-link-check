@@ -1,0 +1,23 @@
+name: upload-condition
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  main-guide:
+    runs-on: ubuntu-latest
+    env:
+      CORA_TOKEN: stand-in
+    steps:
+      - run: echo scan
+      - run: echo "UPLOADED main-guide"
+        if: ${{ !cancelled() && env.CORA_TOKEN != '' && github.event_name == 'push' }} # main only
+  variant:
+    runs-on: ubuntu-latest
+    env:
+      CORA_TOKEN: stand-in
+      CORA_REPORT_ISSUE_ANNOTATIONS: false # code scanning marks the changed lines
+    steps:
+      - run: echo "setting=$CORA_REPORT_ISSUE_ANNOTATIONS"
+      - run: echo "UPLOADED variant"
+        if: ${{ !cancelled() && env.CORA_TOKEN != '' }} # on pushes and pull requests

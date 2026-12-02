@@ -1,0 +1,10 @@
+name: probe
+on: pull_request
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "::warning file=page.html,line=2,title=CORA serious issue, new: axe/image-alt::Images need alternative text%0AElement has no alt attribute%0AFix: https://dequeuniversity.com/rules/axe/4.10/image-alt%0AMarkdown: [image-alt](https://dequeuniversity.com/rules/axe/4.10/image-alt)%0AAngle: <https://www.w3.org/WAI/WCAG22/Understanding/non-text-content>"
+          echo "::notice title=CORA: run-level::Bare: https://dequeuniversity.com/rules/axe/4.10/image-alt"

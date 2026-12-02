@@ -1,0 +1,12 @@
+name: cap
+on: pull_request
+jobs:
+  two-steps:
+    runs-on: ubuntu-latest
+    steps:
+      - run: for l in error warning notice; do for i in $(seq 1 10); do echo "::$l title=A $l $i::step one"; done; done
+      - run: for l in error warning notice; do for i in $(seq 1 10); do echo "::$l title=B $l $i::step two"; done; done
+  other-job:
+    runs-on: ubuntu-latest
+    steps:
+      - run: for l in error warning notice; do for i in $(seq 1 12); do echo "::$l title=C $l $i::other job"; done; done
